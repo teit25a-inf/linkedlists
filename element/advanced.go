@@ -39,15 +39,28 @@ func (e *Element) Min() int {
 // Last gibt das letzte Element der Liste zurück.
 // Falls die Liste leer ist, wird eine panic ausgelöst.
 func (e *Element) Last() *Element {
-	// TODO
-	return nil
+	if e.IsEmpty() {
+		panic("Called last on empty list.")
+	}
+	if e.next.IsEmpty() {
+		return e
+	}
+	return e.next.Last()
 }
 
 // At gibt das Element an der gegebenen Position zurück.
 // Falls die Position nicht existiert, wird eine panic ausgelöst.
 func (e *Element) At(position int) *Element {
-	// TODO
-	return nil
+	if position < 0 {
+		panic("index out of bounds")
+	}
+	if position == 0 {
+		if e.IsEmpty() {
+			panic("index out of bounds")
+		}
+		return e
+	}
+	return e.next.At(position - 1)
 }
 
 // String gibt eine textuelle Repräsentation der Liste zurück.
@@ -64,7 +77,24 @@ func (e *Element) String() string {
 
 // Es sollen nicht die Werte der Elemente vertauscht werden, sondern die Elemente selbst.
 func (e *Element) Swap(i, j int) *Element {
-	// TODO
+
+	// Liste:
+	// ... -> A -> B -> C -> ... -> D -> E -> F -> ...
+	//             ^                     ^
+	//             i                     j
+	A := e.At(i - 1)
+	B := A.next
+	C := B.next
+	D := e.At(j - 1)
+	E := D.next
+	F := E.next
+
+	A.next = E
+	E.next = C
+	D.next = B
+	B.next = F
+
+	// TODO: alle weiteren Sonderfälle umsetzen
 	return e
 
 }
