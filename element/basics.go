@@ -12,7 +12,7 @@ func (e *Element) IsEmpty() bool {
 // Für ein leeres Element wird eine panic ausgelöst.
 func (e *Element) Value() int {
 	// TODO
-	return 0
+	return e.value
 }
 
 // Next liefert das Nachfolger-Element.

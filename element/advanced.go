@@ -2,7 +2,12 @@ package element
 
 // Append fügt ein neues Element mit dem gegebenen Wert am Ende der Liste ein.
 func (e *Element) Append(value int) {
-	// TODO
+	if e.IsEmpty() {
+		e.SetValue(value)
+	} else {
+		e.next.Append(value)
+		// Oder: e.Last().next.SetValue(value)
+	}
 }
 
 // Length gibt die Anzahl der Elemente in der Liste zurück.
@@ -39,8 +44,13 @@ func (e *Element) Min() int {
 // Last gibt das letzte Element der Liste zurück.
 // Falls die Liste leer ist, wird eine panic ausgelöst.
 func (e *Element) Last() *Element {
-	// TODO
-	return nil
+	if e.IsEmpty() {
+		panic("Called Last on an empty list.")
+	}
+	if e.next.IsEmpty() {
+		return e
+	}
+	return e.next.Last()
 }
 
 // At gibt das Element an der gegebenen Position zurück.
@@ -64,7 +74,26 @@ func (e *Element) String() string {
 
 // Es sollen nicht die Werte der Elemente vertauscht werden, sondern die Elemente selbst.
 func (e *Element) Swap(i, j int) *Element {
-	// TODO
+	// Liste:
+	// ... -> A -> B -> C -> ... -> D -> E -> F -> ...
+	//             ^                     ^
+	//             i                     j
+	A := e.At(i - 1)
+	B := A.Next()
+	C := B.Next()
+	D := e.At(j - 1)
+	E := D.Next()
+	F := E.Next()
+
+	A.next = E
+	E.next = C
+	D.next = B
+	B.next = F
+
+	// TODO: Weitere Fälle
+	// ... -> A -> B -> E -> F -> ...
+	// B -> C -> ... -> D -> E -> F -> ...
+
 	return e
 
 }
